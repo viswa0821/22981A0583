@@ -6,16 +6,16 @@ export default function RedirectPage() {
 
   useEffect(() => {
     fetch(`http://20.244.56.144/url-shortener/${shortCode}`)
-      .then((res) => res.json())
-      .then((data) => {
+      .then(res => res.json())
+      .then(data => {
         if (data.longUrl) {
           window.location.href = data.longUrl;
         } else {
           alert("Invalid short code");
         }
       })
-      .catch((err) => {
-        console.error("Redirect error", err);
+      .catch(err => {
+        console.error("Redirect failed", err);
         alert("Something went wrong!");
       });
   }, [shortCode]);
